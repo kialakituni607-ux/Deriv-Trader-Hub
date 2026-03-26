@@ -1,0 +1,18 @@
+packages:
+  "recharts": "For dashboard charts and equity curves"
+  "framer-motion": "For polished page transitions and micro-interactions"
+  "date-fns": "For formatting timestamps in trade history"
+  "clsx": "For conditional class names"
+  "tailwind-merge": "For merging Tailwind classes safely"
+
+images:
+  - path: "artifacts/deriv-affiliate/public/images/bot-illustration.png"
+    description: "A sleek, glowing 3D illustration of an AI trading bot conceptualized as a futuristic server rack or glowing core with neon blue and purple lights on a dark background. Very high quality, abstract, technical."
+    aspect_ratio: "16:9"
+  - path: "artifacts/deriv-affiliate/public/images/empty-signals.png"
+    description: "A dark-themed empty state illustration showing a subtle radar or sonar sweep indicating searching for trading signals, with neon blue accents. Minimalist and professional."
+    aspect_ratio: "16:9"
+
+notes:
+  - Integrating with provided Orval React Query hooks from @workspace/api-client-react
+  - Using dark mode styling by default to match trading platform aesthetic
