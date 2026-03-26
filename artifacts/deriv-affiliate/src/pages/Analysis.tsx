@@ -21,7 +21,7 @@ export default function Analysis() {
           className="w-32 h-32 object-contain relative z-10 opacity-70"
         />
       </div>
-      <h3 className="text-2xl font-display font-medium text-white mb-2">Scanning Markets</h3>
+      <h3 className="text-2xl font-display font-medium text-gray-900 mb-2">Scanning Markets</h3>
       <p className="text-muted-foreground text-center max-w-md">
         Our AI algorithms are currently analyzing market data. No high-probability setups detected at this exact moment. Check back shortly.
       </p>
@@ -32,7 +32,7 @@ export default function Analysis() {
     <div className="container mx-auto p-4 md:p-6 lg:p-8 max-w-7xl">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-3xl font-display font-bold text-white tracking-tight flex items-center">
+          <h1 className="text-3xl font-display font-bold text-gray-900 tracking-tight flex items-center">
             Trading Signals <Badge variant="outline" className="ml-3 bg-primary/10 text-primary border-primary/20 animate-pulse">LIVE</Badge>
           </h1>
           <p className="text-muted-foreground mt-1">AI-generated trade setups with confidence scoring</p>
@@ -46,7 +46,7 @@ export default function Analysis() {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3, 4, 5, 6].map(i => (
-            <Card key={i} className="h-48 bg-white/5 border-white/5 animate-pulse" />
+            <Card key={i} className="h-48 bg-gray-100 border-border animate-pulse" />
           ))}
         </div>
       ) : signalsData?.signals && signalsData.signals.length > 0 ? (
@@ -54,7 +54,7 @@ export default function Analysis() {
           {signalsData.signals.map((signal) => {
             const isCall = signal.direction === 'CALL';
             return (
-              <Card key={signal.id} className="bg-card/40 backdrop-blur-sm border-white/10 hover:border-white/20 transition-colors overflow-hidden group">
+              <Card key={signal.id} className="bg-white border-border hover:border-primary/30 transition-colors overflow-hidden group shadow-sm">
                 <div className={`h-1 w-full ${isCall ? 'bg-success' : 'bg-destructive'}`} />
                 <CardContent className="p-5">
                   <div className="flex justify-between items-start mb-4">
@@ -71,14 +71,14 @@ export default function Analysis() {
                     </div>
                   </div>
                   
-                  <div className="bg-black/30 rounded-lg p-3 border border-white/5 mb-4">
+                  <div className="bg-gray-50 rounded-lg p-3 border border-border mb-4">
                     <div className="flex justify-between items-center mb-2">
                       <span className="text-xs text-muted-foreground flex items-center"><Target className="w-3 h-3 mr-1"/> Confidence</span>
                       <span className="text-sm font-mono font-medium">{signal.confidence}%</span>
                     </div>
-                    <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
                       <div 
-                        className={`h-full rounded-full ${isCall ? 'bg-success' : 'bg-destructive'} shadow-[0_0_10px_currentColor]`} 
+                        className={`h-full rounded-full ${isCall ? 'bg-success' : 'bg-destructive'}`} 
                         style={{ width: `${signal.confidence}%` }} 
                       />
                     </div>

@@ -5,22 +5,26 @@ import { motion } from "framer-motion";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#0B0E14] text-foreground flex flex-col font-sans relative overflow-hidden">
-      {/* Background ambient glows */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] pointer-events-none -z-10" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[100px] pointer-events-none -z-10" />
-      
+    <div className="min-h-screen bg-[#eef0f6] text-foreground flex flex-col font-sans relative">
       <Navbar />
-      <main className="flex-1 pb-20 relative z-0">
+      <main className="flex-1 pb-16 relative z-0">
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.3 }}
           className="h-full"
         >
           {children}
         </motion.div>
       </main>
+      
+      {/* Risk Disclaimer */}
+      <div className="fixed bottom-[56px] left-6 z-50">
+        <div className="bg-amber-400 text-amber-950 px-4 py-2 rounded-t-md font-bold text-sm shadow-md flex items-center gap-2 border border-amber-500 border-b-0">
+          <span className="text-lg">⚠</span> Risk Disclaimer
+        </div>
+      </div>
+
       <BottomBar />
     </div>
   );

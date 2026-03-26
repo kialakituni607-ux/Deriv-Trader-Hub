@@ -23,11 +23,10 @@ export default function Dashboard() {
   ];
 
   const StatCard = ({ title, value, icon: Icon, trend, prefix = "" }: any) => (
-    <Card className="bg-card/50 backdrop-blur-md border-white/5 overflow-hidden relative group">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+    <Card className="bg-white border-border overflow-hidden relative group shadow-sm">
       <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0 relative z-10">
         <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
-        <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
           <Icon className="h-4 w-4 text-primary" />
         </div>
       </CardHeader>
@@ -49,14 +48,14 @@ export default function Dashboard() {
     <div className="container mx-auto p-4 md:p-6 lg:p-8 max-w-7xl">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-3xl font-display font-bold text-white tracking-tight">Dashboard</h1>
+          <h1 className="text-3xl font-display font-bold text-gray-900 tracking-tight">Dashboard</h1>
           <p className="text-muted-foreground mt-1">Overview of your trading performance</p>
         </div>
       </div>
 
       {statsLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-32 w-full rounded-xl bg-white/5" />)}
+          {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-32 w-full rounded-xl bg-gray-100" />)}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -89,9 +88,9 @@ export default function Dashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Equity Curve */}
-        <Card className="lg:col-span-2 bg-card/50 backdrop-blur-md border-white/5">
+        <Card className="lg:col-span-2 bg-white border-border shadow-sm">
           <CardHeader>
-            <CardTitle className="text-lg font-medium">Equity Curve</CardTitle>
+            <CardTitle className="text-lg font-medium text-gray-900">Equity Curve</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-[300px] w-full">
@@ -117,9 +116,9 @@ export default function Dashboard() {
         </Card>
 
         {/* Quick Stats Sidebar */}
-        <Card className="bg-card/50 backdrop-blur-md border-white/5">
+        <Card className="bg-white border-border shadow-sm">
           <CardHeader>
-            <CardTitle className="text-lg font-medium">Performance Detail</CardTitle>
+            <CardTitle className="text-lg font-medium text-gray-900">Performance Detail</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
@@ -127,17 +126,17 @@ export default function Dashboard() {
                 <span className="text-muted-foreground">Total Stake</span>
                 <span className="font-mono text-foreground font-medium">${stats?.totalStake?.toFixed(2) || "0.00"}</span>
               </div>
-              <div className="h-[1px] bg-white/5" />
+              <div className="h-[1px] bg-border" />
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Contracts Won</span>
                 <span className="font-mono text-success font-medium">{stats?.wonTrades || 0}</span>
               </div>
-              <div className="h-[1px] bg-white/5" />
+              <div className="h-[1px] bg-border" />
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Contracts Lost</span>
                 <span className="font-mono text-destructive font-medium">{stats?.lostTrades || 0}</span>
               </div>
-              <div className="h-[1px] bg-white/5" />
+              <div className="h-[1px] bg-border" />
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Number of Runs</span>
                 <span className="font-mono text-foreground font-medium">{stats?.numberOfRuns || 0}</span>
@@ -148,12 +147,12 @@ export default function Dashboard() {
       </div>
 
       {/* Trade History */}
-      <Card className="mt-6 bg-card/50 backdrop-blur-md border-white/5">
+      <Card className="mt-6 bg-white border-border shadow-sm">
         <CardHeader>
           <Tabs defaultValue="summary" className="w-full">
             <div className="flex justify-between items-center mb-4">
-              <CardTitle className="text-lg font-medium">Recent Activity</CardTitle>
-              <TabsList className="bg-black/20 border border-white/5">
+              <CardTitle className="text-lg font-medium text-gray-900">Recent Activity</CardTitle>
+              <TabsList className="bg-gray-100 border border-border">
                 <TabsTrigger value="summary">Summary</TabsTrigger>
                 <TabsTrigger value="transactions">Transactions</TabsTrigger>
               </TabsList>
@@ -162,7 +161,7 @@ export default function Dashboard() {
             <TabsContent value="summary" className="m-0">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                  <thead className="text-xs text-muted-foreground uppercase bg-white/5">
+                  <thead className="text-xs text-muted-foreground uppercase bg-gray-50 border-b border-border">
                     <tr>
                       <th className="px-4 py-3 font-medium rounded-tl-lg">Time</th>
                       <th className="px-4 py-3 font-medium">Market</th>
@@ -177,7 +176,7 @@ export default function Dashboard() {
                       <tr><td colSpan={6} className="text-center py-8 text-muted-foreground">Loading history...</td></tr>
                     ) : history?.trades && history.trades.length > 0 ? (
                       history.trades.map((trade) => (
-                        <tr key={trade.id} className="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
+                        <tr key={trade.id} className="border-b border-border hover:bg-gray-50 transition-colors">
                           <td className="px-4 py-3 font-mono text-muted-foreground">{format(new Date(trade.timestamp), "MMM dd, HH:mm")}</td>
                           <td className="px-4 py-3 font-medium">{trade.symbol}</td>
                           <td className="px-4 py-3 text-muted-foreground">{trade.type}</td>

@@ -45,8 +45,8 @@ export default function Home() {
           Next-Gen Trading Platform
         </motion.div>
         
-        <h1 className="text-5xl md:text-7xl font-display font-bold max-w-4xl tracking-tight leading-tight mb-6">
-          Trade Smarter with <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary animate-gradient text-glow">BinaryTool</span>
+        <h1 className="text-5xl md:text-7xl font-display font-bold max-w-4xl tracking-tight leading-tight mb-6 text-gray-900">
+          Trade Smarter with <span className="text-[#6366f1]">BinaryTool</span>
         </h1>
         
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed">
@@ -79,7 +79,7 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="bg-card/40 backdrop-blur-sm border border-white/5 p-6 rounded-2xl hover:bg-card/60 hover:border-primary/30 transition-all duration-300 group"
+              className="bg-card border border-border p-6 rounded-2xl hover:shadow-md transition-all duration-300 group"
             >
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <feature.icon className="w-6 h-6 text-primary" />

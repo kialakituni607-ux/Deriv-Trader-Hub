@@ -47,7 +47,47 @@
 }
 
 :root {
-  /* DARK THEME BY DEFAULT FOR TRADING PLATFORM */
+  /* LIGHT THEME */
+  --background: 230 20% 95%;
+  --foreground: 230 50% 10%;
+  
+  --card: 0 0% 100%;
+  --card-foreground: 230 50% 10%;
+  --card-border: 230 20% 90%;
+  
+  --popover: 0 0% 100%;
+  --popover-foreground: 230 50% 10%;
+  --popover-border: 230 20% 90%;
+  
+  --primary: 235 80% 40%;
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 230 15% 93%;
+  --secondary-foreground: 230 40% 20%;
+  
+  --muted: 230 15% 93%;
+  --muted-foreground: 230 20% 50%;
+  
+  --accent: 231 60% 55%;
+  --accent-foreground: 0 0% 100%;
+  
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+
+  --success: 142 71% 45%;
+  --success-foreground: 0 0% 100%;
+  
+  --border: 230 20% 88%;
+  --input: 230 20% 85%;
+  --ring: 235 80% 40%;
+  
+  --radius: 0.5rem;
+
+  --elevate-1: rgba(0,0,0, 0.04);
+  --elevate-2: rgba(0,0,0, 0.09);
+}
+
+.dark {
   --background: 224 71% 4%;
   --foreground: 213 31% 91%;
   
@@ -80,8 +120,6 @@
   --border: 216 34% 17%;
   --input: 216 34% 17%;
   --ring: 199 100% 50%;
-  
-  --radius: 0.5rem;
 
   --elevate-1: rgba(255,255,255, 0.04);
   --elevate-2: rgba(255,255,255, 0.09);
@@ -108,32 +146,32 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight text-foreground;
+    @apply tracking-tight text-foreground;
   }
 }
 
 @layer utilities {
   .text-glow {
-    text-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.2);
   }
   
   .text-glow-accent {
-    text-shadow: 0 0 10px hsl(var(--accent) / 0.5);
+    text-shadow: 0 0 10px hsl(var(--accent) / 0.2);
   }
   
   .text-glow-success {
-    text-shadow: 0 0 10px hsl(var(--success) / 0.5);
+    text-shadow: 0 0 10px hsl(var(--success) / 0.2);
   }
 
   .text-glow-destructive {
-    text-shadow: 0 0 10px hsl(var(--destructive) / 0.5);
+    text-shadow: 0 0 10px hsl(var(--destructive) / 0.2);
   }
 
   .box-glow {
-    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.3);
+    box-shadow: 0 4px 14px 0 rgba(0,0,0,0.1);
   }
 
   .glass-panel {
-    @apply bg-card/60 backdrop-blur-xl border border-white/5;
+    @apply bg-card border border-border shadow-sm;
   }
 }
